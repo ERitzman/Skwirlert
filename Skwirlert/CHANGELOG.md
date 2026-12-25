@@ -2,7 +2,7 @@
 
 This changelog ships inside the addon and records the changes between verified repository versions. The current beta is **0.9.6-beta**.
 
-## 0.9.6-beta — configurable screen flashes (from repository 0.9.3-beta)
+## 0.9.6-beta — configurable screen flashes and controller feedback (from repository 0.9.3-beta)
 
 ### Added
 
@@ -12,6 +12,10 @@ This changelog ships inside the addon and records the changes between verified r
 * Custom screen-flash editor under Alerts → Manage custom flashes: up to 30 independent player buff/debuff rules per profile. Each rule has a name or spell ID, aura type, enable switch, applied/removal/both trigger and independent RGB color. Add, edit, test or delete a rule.
 * Separate rules for the same aura allow different colors for its acquisition and removal.
 * `/skwirlert flash purple` and `/skwirlert flash orange` preview the built-in configured colors.
+
+* Optional gamepad vibration, off by default and saved per profile. Alerts > Controller feedback: individual switches for warning, expiration, combat/group checks and screen flash alerts; intensity 10-100% via clickable arrows; independent warning/urgent tests.
+* Native low and high motor requests, rate limited across alert types. No polling, bindings, CVars or external software. Commands: /skwirlert rumble on, off, test or warning.
+* Controller virtual cursor can operate the new standard click controls; full D-pad navigation and physical DualShock response require live testing.
 
 ### Behavior and compatibility
 
@@ -24,7 +28,7 @@ This changelog ships inside the addon and records the changes between verified r
 ### Validation
 
 * Lua syntax and targeted simulated tests passed for acquisition/removal/both, independent color selection, cancellation, unknown aura data, pause and version ordering.
-* Live WoW Forever verification of combat aura visibility and the settings UI is still pending.
+* Live WoW Forever verification of combat aura visibility, UI, controller navigation and DualShock vibration is still pending.
 
 **Version history note:** Unreleased intermediate screen-flash testing began with a 0.9.4-beta test build; this work is consolidated into the published 0.9.6-beta entry. A separate 0.9.5 build was not present in the verified repository baseline, so its changes are not inferred here.
 
