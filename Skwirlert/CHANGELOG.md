@@ -1,10 +1,32 @@
 # Skwirlert changelog
 
-## 0.9.6-beta (screen-flash feature release; beta)
-* New screen-flash feature: Shadow Trance (aura 17941) is enabled by default with a purple pulse on application; an optional orange pulse accompanies Cheetah/Pack combat warnings. Native color pickers for Shadow Trance and Aspect warnings. Shadow Trance supports applied, falls off or both. Add, edit, enable and delete up to 30 custom self buff/debuff flash rules by aura name or spell ID, each with color and trigger. Unreadable aura data is not considered a removal. Settings persist per profile.
+This changelog ships inside the addon and records the changes between verified repository versions. The current beta is **0.9.6-beta**.
 
-## 0.9.4-beta (test)
-* Shadow Trance (17941): purple screen flash on acquisition; enabled by default. Optional orange flash on the existing Cheetah/Pack combat warning. Alerts tab toggles and previews; /skwirlert flash purple | orange. No timer or sound changes. Live Forever combat aura visibility still needs verification.
+## 0.9.6-beta — configurable screen flashes (from repository 0.9.3-beta)
+
+### Added
+
+* Purple Shadow Trance (aura 17941) screen flash, enabled by default; selectable trigger: applied, falls off or both.
+* Optional orange screen flash for the existing Aspect of the Cheetah/Pack combat warning; one shared configurable color, off by default.
+* Native Blizzard RGB color pickers and reset buttons for the built-in flash alerts.
+* Custom screen-flash editor under Alerts → Manage custom flashes: up to 30 independent player buff/debuff rules per profile. Each rule has a name or spell ID, aura type, enable switch, applied/removal/both trigger and independent RGB color. Add, edit, test or delete a rule.
+* Separate rules for the same aura allow different colors for its acquisition and removal.
+* `/skwirlert flash purple` and `/skwirlert flash orange` preview the built-in configured colors.
+
+### Behavior and compatibility
+
+* Single translucent 0.8-second pulse; click-through overlay and rate limit to avoid repeated or rapid flashes.
+* Reuses the existing player buff snapshot; scans player debuffs only when an enabled debuff-flash rule requires it. No idle polling.
+* Unknown or restricted aura data does not count as removal. Automatic alerts respect Pause Monitoring and the profile's enabled setting.
+* New settings saved per profile; existing timers, sounds, profiles, Group Sync, Aspect messages and pause behavior are preserved. Existing SavedVariables are not intentionally reset.
+* TOC and internal version set to 0.9.6-beta; existing peer version notifications recognize it as newer.
+
+### Validation
+
+* Lua syntax and targeted simulated tests passed for acquisition/removal/both, independent color selection, cancellation, unknown aura data, pause and version ordering.
+* Live WoW Forever verification of combat aura visibility and the settings UI is still pending.
+
+**Version history note:** Unreleased intermediate screen-flash testing began with a 0.9.4-beta test build; this work is consolidated into the published 0.9.6-beta entry. A separate 0.9.5 build was not present in the verified repository baseline, so its changes are not inferred here.
 
 ## 0.9.3-beta (beta — not stable until the owner approves)
 * Settings window less crowded (owner feedback from an in-game screenshot): window 660 → 740 px wide; title, profile name and tabs no longer overlap; Name / Spell ID / Buff name boxes and the Type selector wider; hint text wider; "Track on each group member" back to its full label; bottom row re-spaced; the "Add from my buffs" / "My recent casts" panel wider.
