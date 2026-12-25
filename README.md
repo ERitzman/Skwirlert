@@ -11,6 +11,7 @@ Skwirlert is an alert addon for WoW Forever. It helps you keep track of buffs, t
 - Up to 30 custom buff/debuff screen-flash rules per profile, each with its own color, enable switch and trigger.
 - Match a rule by aura name or spell ID; preview the color before using it.
 - Readable aura changes only; hidden aura data is not mistaken for an expired buff.
+- Optional gamepad vibration, with independent alert-category switches, adjustable strength and warning/urgent tests in **Alerts → Controller feedback**. DualShock hardware and controller-only navigation still need live testing.
 
 Existing expiration reminders, sounds, profiles, Group Sync, minimap and pause controls remain available.
 
@@ -37,6 +38,6 @@ When updating, keep the WTF folder and existing SavedVariables. Do not nest one 
 
 ## Beta status
 
-Lua syntax and targeted mock tests passed for v0.9.6-beta. Live Forever testing of the new screen flashes, color picker and combat-aura visibility is still pending. Report problems with `/skwirlert report`.
+Lua syntax and targeted mock tests passed for v0.9.6-beta. Live Forever testing of the new screen flashes, color picker and combat-aura visibility and gamepad feedback/navigation is still pending. Report problems with `/skwirlert report`.
 
 This repository's main branch contains the current beta source. The changelog inside the addon folder is the source of truth for release history.
