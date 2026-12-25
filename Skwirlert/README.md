@@ -273,7 +273,7 @@ A few seconds after combat ends (3 s by default, so healers can act first), Skwi
 - **Aspect of the Cheetah/Pack:** optional orange flash when the existing combat warning triggers. One shared configurable color. Off by default.
 - **Custom rules:** open Alerts → Manage custom flashes. Enter the aura name or spell ID, choose Buff on me or Debuff on me, select Applied / Falls off / Both, choose a color, and save. Each rule has its own color and enable switch. Use Previous/Next to browse, Test to preview, and Delete to remove a rule. Up to 30 rules per profile.
 - For different colors when the same aura is applied and removed, create two rules for that aura, one per trigger.
-- Pulses are short, translucent, click-through, and respect Pause Monitoring. Only one pulse is shown at a time; fast overlapping alerts may be suppressed.
+- Pulses are short, click-through perimeter glows: color fades inward from all four screen edges without tinting the center, and respects Pause Monitoring. Only one pulse is shown at a time; fast overlapping alerts may be suppressed.
 - Restricted aura data cannot reliably announce applications or removals. An unknown aura state is not interpreted as loss.
 - Preview defaults/custom built-in colors with `/skwirlert flash purple` or `/skwirlert flash orange`. The Alerts tab also has preview buttons.
 

@@ -96,7 +96,7 @@ Documentation only: file headers, function comments, TOC comments and DEVELOPER_
 0.5.10 is a test build. 0.3.0, 0.3.1, 0.4.0, 0.5.0–0.5.9 are kept unchanged as baselines.
 
 ## 0.9.6-beta screen flash validation
-Offline Lua syntax and simulated behavior tests passed for buff/debuff applied, removed and both triggers, partial/hidden aura handling, color storage, native and legacy picker cancellation, preview, pause, and version ordering. Still to verify in the live Forever client: Shadow Trance detection during combat, removal events for restricted auras, Aspect combat alerts, and the picker/editor layout. An unreadable aura is not treated as a removal. No settings reset is intended.
+Offline Lua syntax and simulated behavior tests passed for buff/debuff applied, removed and both triggers, partial/hidden aura handling, color storage, native and legacy picker cancellation, preview, pause, and version ordering. Still to verify in the live Forever client: Shadow Trance detection during combat, removal events for restricted auras, Aspect combat alerts, and the picker/editor layout, and the perimeter glow at different UI scales and resolutions. An unreadable aura is not treated as a removal. No settings reset is intended.
 
 
 ## 0.9.6-beta controller test checklist

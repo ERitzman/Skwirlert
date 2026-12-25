@@ -19,7 +19,7 @@ This changelog ships inside the addon and records the changes between verified r
 
 ### Behavior and compatibility
 
-* Single translucent 0.8-second pulse; click-through overlay and rate limit to avoid repeated or rapid flashes.
+* Single 0.8-second perimeter glow: color fades inward from all four screen edges, leaving the center clear. Click-through overlay and rate limit avoid repeated or rapid flashes.
 * Reuses the existing player buff snapshot; scans player debuffs only when an enabled debuff-flash rule requires it. No idle polling.
 * Unknown or restricted aura data does not count as removal. Automatic alerts respect Pause Monitoring and the profile's enabled setting.
 * New settings saved per profile; existing timers, sounds, profiles, Group Sync, Aspect messages and pause behavior are preserved. Existing SavedVariables are not intentionally reset.
