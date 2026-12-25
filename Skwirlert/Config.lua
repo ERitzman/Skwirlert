@@ -761,6 +761,96 @@ end
 -- Aspect warning and the after-combat group check (CombatAlerts.lua).
 local CHANNELS = { "off", "party", "raid", "group" }
 local CHANNEL_LABEL = { off = "Off (popup only)", party = "Party", raid = "Raid", group = "Group (auto)" }
+-- Flash rules editor: a small profile-local, paged form. No polling.
+local flashEditor
+local function showFlashRules(parent)
+    local F = ns.ScreenFlash
+    if not flashEditor then
+        local D = CreateFrame("Frame", nil, parent, BACKDROP)
+        D:SetSize(510, 320)
+        D:SetPoint("CENTER")
+        D:SetFrameLevel(parent:GetFrameLevel()+30)
+        D:EnableMouse(true)
+        if D.SetBackdrop then
+            D:SetBackdrop({bgFile="Interface\\Buttons\\WHITE8x8",edgeFile="Interface\\Tooltips\\UI-Tooltip-Border",edgeSize=14})
+            D:SetBackdropColor(0.06,0.06,0.08,0.98)
+            D:SetBackdropBorderColor(1,0.82,0,1)
+        end
+        flashEditor = D
+        local draft, index, owner
+        label(D,"Custom screen flashes",16,-14,"GameFontNormalLarge")
+        local close = CreateFrame("Button",nil,D,"UIPanelCloseButton")
+        close:SetPoint("TOPRIGHT",-3,-3)
+        D.counter=label(D,"",136,-47)
+        label(D,"Buff/debuff name or aura spell ID",16,-88)
+        D.aura=edit(D,460,16,-110,function() end)
+        D.aura:SetMaxLetters(100)
+        D.kind=button(D,"Buff",125,16,-150,function()
+            draft.kind = draft.kind=="buff" and "debuff" or "buff"
+            D.kind:SetText(draft.kind=="buff" and "Buff on me" or "Debuff on me")
+        end)
+        D.trigger=button(D,"Applied",125,150,-150,function()
+            draft.trigger=F.CycleTrigger(draft.trigger)
+            D.trigger:SetText(F.TriggerLabel(draft.trigger))
+        end)
+        D.enabled=check(D,"Enabled",290,-150,function(v) draft.enabled=v end)
+        D.swatch=D:CreateTexture(nil,"ARTWORK"); D.swatch:SetSize(28,20); D.swatch:SetPoint("TOPLEFT",16,-190)
+        local function swatch() D.swatch:SetColorTexture(draft.color[1],draft.color[2],draft.color[3],1) end
+        button(D,"Choose color",116,52,-190,function()
+            local rule=draft
+            F.PickValue({rule.color[1],rule.color[2],rule.color[3]},function(r,g,b) rule.color={r,g,b} end,function() if draft==rule then swatch() end end)
+        end)
+        button(D,"Test",70,180,-190,function() F.Show("custom",true,draft.color) end)
+        D.status=label(D,"",16,-228,"GameFontHighlightSmall"); D.status:SetWidth(472); D.status:SetJustifyH("LEFT")
+        local function populate(i)
+            owner=ns.db
+            local rules=F.Rules()
+            index=i and rules[i] and i or nil
+            local r=index and rules[index] or F.NewRule()
+            draft={aura=r.aura,kind=r.kind,trigger=r.trigger,enabled=r.enabled,color={r.color[1],r.color[2],r.color[3]}}
+            D.aura:SetText(draft.aura)
+            D.kind:SetText(draft.kind=="buff" and "Buff on me" or "Debuff on me")
+            D.trigger:SetText(F.TriggerLabel(draft.trigger))
+            D.enabled:SetChecked(draft.enabled); swatch()
+            D.counter:SetText(index and (index.." / "..#rules) or ("New rule ("..#rules.."/30)"))
+            D.status:SetText("Choose when the aura is applied, falls off, or both. Save to keep changes.")
+            D.delete:SetEnabled(index~=nil)
+            D.prev:SetEnabled(#rules>0)
+            D.next:SetEnabled(#rules>0)
+        end
+        D.prev=button(D,"Previous",86,16,-43,function()
+            local n=#F.Rules(); if n>0 then populate(math.max(1,(index or n+1)-1)) end
+        end)
+        D.next=button(D,"Next",76,102,-43,function()
+            local n=#F.Rules(); if n>0 then populate(math.min(n,(index or 0)+1)) end
+        end)
+        D.counter:ClearAllPoints(); D.counter:SetPoint("TOPLEFT",188,-49)
+        button(D,"New rule",110,382,-43,function() populate(nil) end)
+        button(D,"Save rule",112,16,-274,function()
+            if owner~=ns.db then populate(nil); return end
+            local aura=(D.aura:GetText() or ""):match("^%s*(.-)%s*$")
+            if not aura or aura=="" then D.status:SetText("Enter the aura name or its spell ID."); return end
+            local id=tonumber(aura)
+            if id and (id<1 or id~=math.floor(id)) then D.status:SetText("Spell ID must be a positive whole number."); return end
+            local rules=F.Rules()
+            if not index and #rules>=30 then D.status:SetText("Maximum 30 custom rules."); return end
+            local r={aura=aura,kind=draft.kind,trigger=draft.trigger,enabled=draft.enabled,color={draft.color[1],draft.color[2],draft.color[3]}}
+            local i=index or #rules+1
+            rules[i]=r
+            F.PrimeRules()
+            populate(i)
+            D.status:SetText("Saved.")
+        end)
+        D.delete=button(D,"Delete rule",112,140,-274,function()
+            if owner==ns.db and index then table.remove(F.Rules(),index); F.PrimeRules(); populate(math.min(index,#F.Rules())) end
+        end)
+        button(D,"Close",92,400,-274,function() D:Hide() end)
+        D:SetScript("OnShow",function() populate(#F.Rules()>0 and 1 or nil) end)
+        D:Hide()
+    end
+    flashEditor:Show()
+end
+
 function Config.BuildAlerts(parent)
     local A = CreateFrame("Frame", nil, parent)
     A:SetAllPoints(); A:Hide()
@@ -829,6 +919,21 @@ function Config.BuildAlerts(parent)
     W.alCaps = label(A, "", 36, -452, "GameFontHighlightSmall")
     W.alNote = label(A, "Aspect of the Pack for group members uses each member's combat state; debuff types come from the game's aura data. Both are still to be confirmed on WoW Forever (see UNVERIFIED.md).", 14, -480, "GameFontDisableSmall")
     W.alNote:SetWidth(710); W.alNote:SetJustifyH("LEFT")
+    label(A, "Screen flashes", 14, -520, "GameFontNormal")
+    W.alShadowFlash = check(A, "Shadow Trance", 12, -540, function(v) S().shadowFlash = v end)
+    button(A, "Test", 60, 205, -540, function() ns.ScreenFlash.Show("shadow", true) end)
+    button(A, "Color...", 80, 275, -540, function() ns.ScreenFlash.PickColor("shadow", Config.RefreshAlerts) end)
+    W.alShadowSwatch=A:CreateTexture(nil,"ARTWORK"); W.alShadowSwatch:SetSize(22,18); W.alShadowSwatch:SetPoint("TOPLEFT",361,-542)
+    button(A, "Reset", 60, 395, -540, function() ns.ScreenFlash.ResetColor("shadow"); Config.RefreshAlerts() end)
+    W.alShadowTrigger=button(A, "Applied", 142, 470, -540, function()
+        S().shadowFlashTrigger=ns.ScreenFlash.CycleTrigger(S().shadowFlashTrigger); Config.RefreshAlerts()
+    end)
+    W.alAspectFlash = check(A, "Aspect combat warning", 12, -566, function(v) S().aspectFlash = v end)
+    button(A, "Test", 60, 205, -566, function() ns.ScreenFlash.Show("aspect", true) end)
+    button(A, "Color...", 80, 275, -566, function() ns.ScreenFlash.PickColor("aspect", Config.RefreshAlerts) end)
+    W.alAspectSwatch=A:CreateTexture(nil,"ARTWORK"); W.alAspectSwatch:SetSize(22,18); W.alAspectSwatch:SetPoint("TOPLEFT",361,-568)
+    button(A, "Reset", 60, 395, -566, function() ns.ScreenFlash.ResetColor("aspect"); Config.RefreshAlerts() end)
+    button(A, "Manage custom flashes", 220, 470, -566, function() showFlashRules(A) end)
     A:SetScript("OnShow", function() Config.RefreshAlerts() end)
 end
 
@@ -836,6 +941,12 @@ function Config.RefreshAlerts()
     if not (W.alertsPage and W.alertsPage:IsShown()) then return end
     local s = ns.CombatAlerts.Settings(); if not s then return end
     refreshing = true
+    local shadow, aspect = ns.ScreenFlash.GetColor("shadow"), ns.ScreenFlash.GetColor("aspect")
+    W.alShadowSwatch:SetColorTexture(shadow[1],shadow[2],shadow[3],1)
+    W.alAspectSwatch:SetColorTexture(aspect[1],aspect[2],aspect[3],1)
+    W.alShadowTrigger:SetText(ns.ScreenFlash.TriggerLabel(s.shadowFlashTrigger))
+    W.alShadowFlash:SetChecked(s.shadowFlash)
+    W.alAspectFlash:SetChecked(s.aspectFlash)
     W.alAspect:SetChecked(s.aspect)
     W.alPackGroup:SetChecked(s.packGroup)
     W.alPackOnMe:SetChecked(s.packOnMe)
@@ -989,6 +1100,7 @@ end
 
 -- Called after a profile switch/copy/reset/rename: reset selection and redraw.
 function Config.OnProfileChanged()
+    if flashEditor then flashEditor:Hide() end
     selectedId, scrollOffset = nil, 0
     if ns.Picker then ns.Picker.Hide() end
     if win and win:IsShown() then
