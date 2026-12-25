@@ -10,9 +10,15 @@ Skwirlert warns you before buffs or custom timers run out. You choose what to wa
 
 ## Current release: v0.9.6-beta
 
-**New:** configurable screen flashes for Shadow Trance, Aspect combat warnings, and custom player buffs or debuffs. Choose the color, trigger and enabled state in the Alerts tab. Existing reminder and group features remain available. See the [version-by-version changelog](CHANGELOG.md) for previous release changes.
+**New:** configurable screen flashes for Shadow Trance, Aspect combat warnings, and custom player buffs or debuffs. Choose the color, trigger and enabled state in the Alerts tab. Optional gamepad vibration is now available under Alerts > Controller feedback. Existing reminder and group features remain available. See the [version-by-version changelog](CHANGELOG.md) for previous release changes.
 
 This is a beta. If something goes wrong, type `/skwirlert report` and include the text in your bug report.
+
+### Controller feedback (optional)
+
+Enable native gamepad support in WoW. Open /skwirlert > Alerts > Controller feedback. Enable vibration, choose alert categories and intensity using clickable arrows, and test warning and urgent pulses. The warning uses the low-frequency motor; urgent alerts use the high-frequency motor. Shortcuts: /skwirlert rumble on, off, test or warning. Settings are per profile, off initially, and respect Pause Monitoring.
+
+Physical feedback depends on the client, OS and controller connection. Use your existing gamepad virtual cursor for the settings. Text entry, existing hover/drag controls and full D-pad-only focus navigation are not guaranteed. No gamepad bindings or CVars are changed.
 
 ## Installation — Windows and macOS
 
