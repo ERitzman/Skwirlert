@@ -1,5 +1,11 @@
 # Skwirlert changelog
 
+## 0.9.6-beta (screen-flash feature release; beta)
+* New screen-flash feature: Shadow Trance (aura 17941) is enabled by default with a purple pulse on application; an optional orange pulse accompanies Cheetah/Pack combat warnings. Native color pickers for Shadow Trance and Aspect warnings. Shadow Trance supports applied, falls off or both. Add, edit, enable and delete up to 30 custom self buff/debuff flash rules by aura name or spell ID, each with color and trigger. Unreadable aura data is not considered a removal. Settings persist per profile.
+
+## 0.9.4-beta (test)
+* Shadow Trance (17941): purple screen flash on acquisition; enabled by default. Optional orange flash on the existing Cheetah/Pack combat warning. Alerts tab toggles and previews; /skwirlert flash purple | orange. No timer or sound changes. Live Forever combat aura visibility still needs verification.
+
 ## 0.9.3-beta (beta — not stable until the owner approves)
 * Settings window less crowded (owner feedback from an in-game screenshot): window 660 → 740 px wide; title, profile name and tabs no longer overlap; Name / Spell ID / Buff name boxes and the Type selector wider; hint text wider; "Track on each group member" back to its full label; bottom row re-spaced; the "Add from my buffs" / "My recent casts" panel wider.
 * Info icons softer and smaller: 13 px (was 16), paler yellow, 55% opacity until hovered.

@@ -33,6 +33,7 @@ local HELP = {
     "/skwirlert group [share|receive|off] - groupmates' timers, or set group sync",
     "/skwirlert check [announce] - run the after-combat group check now (cures / resurrections)",
     "/skwirlert aspect - Aspect warning status (Cheetah / Pack)",
+    "/skwirlert flash [purple|orange] - test a screen flash",
     "/skwirlert welcome - open the welcome window",
     "/skwirlert tutorial - the short how-it-works tutorial",
     "/skwirlert version - your version and the newest one seen in your guild/group",
@@ -211,6 +212,11 @@ local function handleSlash(msg)
             ns.Version.Enabled() and "on" or "off"))
     elseif cmd == "tutorial" then
         ns.Welcome.ShowTutorial()
+    elseif cmd == "flash" then
+        local arg = rest:lower()
+        if arg == "" or arg == "purple" then ns.ScreenFlash.Show("shadow", true)
+        elseif arg == "orange" then ns.ScreenFlash.Show("aspect", true)
+        else ns.Print("usage: /skwirlert flash purple | orange") end
     elseif cmd == "aspect" then
         local CA = ns.CombatAlerts
         local st, set = CA.aspectState, CA.Settings()

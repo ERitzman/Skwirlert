@@ -178,3 +178,6 @@ The mock proves the logic, not the real client. Anything visual, audible or timi
 * `/skwirlert api`: which APIs this client has.
 * `/skwirlert buffs` / `casts` / `aura <id>`: what the game is telling the addon right now.
 * `/dump ns`-style inspection: `/dump Skwirlert.db` prints the current profile.
+
+## 0.9.6-beta: Screen flash module
+ScreenFlash.lua reuses the Engine.lua player aura snapshot, adds a harmful-aura snapshot only when a custom debuff rule is enabled, and tracks known state transitions per rule. Config.lua exposes built-in color/trigger settings and a paged editor for up to 30 custom self-aura rules. RGB values and rules are stored in the current profile's alerts table. Unknown aura state does not rearm loss/gain detection. Flash previews are manual; automatic pulses respect monitoring enable/pause. Core.lua and the TOC version must agree; Version.lua and Sync.lua already use ns.version for peer notification.

@@ -90,3 +90,13 @@ Share codes use Skwirlert's own data-only format (no libraries): serialised data
 ## Spell data
 
 Nothing is hardcoded since 0.5.0. Spell IDs and durations come from the buffs themselves (Add from my buffs), from `/skwirlert buffs` / `/skwirlert casts`, or from spell names.
+
+## 0.9.6-beta: Screen flash rules
+| API | Use | Guard / fallback |
+|---|---|---|
+| C_UnitAuras.GetAuraDataByIndex (HELPFUL/HARMFUL) | Match player buffs and debuffs by ID or name | Protected calls; partial and secret values never imply loss; UnitBuff/UnitDebuff fallback |
+| C_UnitAuras.GetPlayerAuraBySpellID | Positive Shadow Trance detection | Protected call, readable values only |
+| ColorPickerFrame:SetupColorPickerAndShow | Native RGB color picker | Legacy SetColorRGB/func/cancelFunc fallback; no opacity slider |
+| CreateFrame, SetColorTexture, SetAlpha | Single click-through, fading screen pulse | No protected game actions; no idle polling |
+
+Live UI and combat behavior remain unverified for this beta.

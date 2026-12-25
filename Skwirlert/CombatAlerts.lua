@@ -160,6 +160,7 @@ local function fireAspect(reason)
     fightAlerted = true
     lastAspectAlert = now()
     if quiet() then ns.Debug("aspect alert suppressed (paused/disabled)"); return end
+    if ns.ScreenFlash then ns.ScreenFlash.Show("aspect") end
     ns.Popup.Show(msg)
     ns.Sounds.Play(CA.Settings().aspectSound)
     ns.Log("aspect alert", reason)

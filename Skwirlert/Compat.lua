@@ -193,12 +193,45 @@ end
 function C.SnapshotPlayerBuffs()
     local snap = { byId = {}, byName = {} }
     snap.hidden = forEachHelpful("player", function(a)
+        if not a.spellId then snap.missingId = true end
+        if not a.name then snap.missingName = true end
         if a.spellId and not snap.byId[a.spellId] then snap.byId[a.spellId] = a end
         if a.name then
             local n = a.name:lower()
             if not snap.byName[n] then snap.byName[n] = a end
         end
     end)
+    return snap
+end
+
+-- One secret-safe harmful-aura snapshot for custom self screen-flash rules.
+-- Do not interpret a restricted or failed scan as an aura having fallen off.
+function C.SnapshotPlayerDebuffs()
+    local snap = { byId = {}, byName = {}, hidden = false }
+    local function add(id, name)
+        if id then snap.byId[id] = true end
+        if name then snap.byName[name:lower()] = true end
+        if not id or not name then snap.hidden = true end
+    end
+    local U = _G.C_UnitAuras
+    if U and U.GetAuraDataByIndex then
+        for i = 1, 40 do
+            local ok, aura = pcall(U.GetAuraDataByIndex, "player", i, "HARMFUL")
+            if not ok then snap.hidden = true; break end
+            if C.IsSecret(aura) then snap.hidden = true
+            elseif aura == nil then break
+            elseif type(aura) == "table" then add(C.Num(aura.spellId), C.Str(aura.name))
+            else snap.hidden = true end
+        end
+    elseif _G.UnitDebuff then
+        for i = 1, 40 do
+            local ok, name, _, _, _, _, _, _, _, _, id = pcall(_G.UnitDebuff, "player", i)
+            if not ok then snap.hidden = true; break end
+            if C.IsSecret(name) or C.IsSecret(id) then snap.hidden = true
+            elseif name == nil then break
+            else add(C.Num(id), C.Str(name)) end
+        end
+    else snap.hidden = true end
     return snap
 end
 
