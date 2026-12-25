@@ -427,6 +427,7 @@ end
 function Engine:VerifyAll()
     if not ns.db then return end
     local snap = C.SnapshotPlayerBuffs()   -- one scan for all reminders
+    if ns.ScreenFlash then ns.ScreenFlash.Observe(snap) end
     local units
     for _, r in ipairs(ns.db.reminders) do
         if r.enabled then
@@ -449,6 +450,7 @@ local function queueVerify(unit)
     ns.After("Engine", 0.15, function()
         verifyQueued[unit] = nil
         local snap = unit == "player" and C.SnapshotPlayerBuffs() or nil
+        if snap and ns.ScreenFlash then ns.ScreenFlash.Observe(snap) end
         -- the Aspect warning (CombatAlerts.lua) reuses this one scan
         if snap and ns.CombatAlerts and not C.InCombat() then ns.CombatAlerts.ReadAspects(snap) end
         for _, r in ipairs(ns.db.reminders) do
