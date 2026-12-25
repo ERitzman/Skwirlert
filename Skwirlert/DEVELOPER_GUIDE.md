@@ -186,3 +186,5 @@ ScreenFlash.lua reuses the Engine.lua player aura snapshot, adds a harmful-aura 
 ## Optional controller feedback (0.9.6-beta)
 
 Haptics.lua centralizes event-driven native vibration requests. Engine (individual/merged reminders), CombatAlerts (Aspect and automatic group checks) and ScreenFlash (automatic visual pulses) call Haptics.Pulse by category. Automatic requests respect profile enabled, opt-in, category switches, pause, API availability and a shared 1.1-second rate limit. Explicit preview tests bypass opt-in/pause but retain API and rate guards. The client controls duration. No polling or binding changes.
+
+The visual alert uses six nested, non-overlapping four-sided edge bands (36 UI units total), with inward-decreasing alpha. All texture strips anchor to UIParent via the click-through alert frame, so screen resizing follows the anchors. The center is never tinted.
