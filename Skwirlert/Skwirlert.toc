@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: Skwirlert
-## Notes: Buff and timer expiration alerts with per-reminder sounds, profiles, share codes, per-member buff tracking, Group Sync, Aspect warnings, an after-combat cure/resurrect check, and customizable screen flashes on buff/debuff gain or loss.
+## Notes: Buff and timer expiration alerts with per-reminder sounds, profiles, share codes, per-member buff tracking, Group Sync, Aspect warnings, an after-combat cure/resurrect check, and customizable screen flashes on buff/debuff gain or loss, and optional gamepad vibration.
 ## Author: ERitzFoto
 ## Version: 0.9.6-beta
 ## SavedVariables: SkwirlertDB
@@ -27,6 +27,7 @@ Compat.lua
 Sounds.lua
 Announce.lua
 Popup.lua
+Haptics.lua
 ScreenFlash.lua
 # Timers, cast detection and buff verification (decides WHEN to alert)
 Engine.lua
