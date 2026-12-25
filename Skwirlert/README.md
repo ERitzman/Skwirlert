@@ -4,19 +4,13 @@
 
 Skwirlert warns you before buffs or custom timers run out. You choose what to watch, mostly by clicking buffs that are already on you. Each reminder has its own warning time (0–60 s), warning sound, expiration sound and optional chat announcement. Alerts appear in a movable yellow popup.
 
-![Skwirlert v0.9.3-beta Reminders settings](../media/skwirlert-settings-0.9.3.jpg)
+![Skwirlert Reminders settings — v0.9.3 screenshot](https://github.com/ERitzman/Skwirlert/blob/main/media/skwirlert-settings-0.9.3.jpg?raw=true)
 
-*Screenshot: Skwirlert v0.9.3-beta — Reminders settings.*
+*Historical Reminders-tab screenshot from v0.9.3; current flash options are on the Alerts tab.*
 
-New in 0.9.3: **A wider, cleaner settings layout** (740 px), clearer title/profile/tabs, wider fields, and smaller, softer help icons. This is a visual update; reminders and alert behavior are unchanged.
+## Current release: v0.9.6-beta
 
-New in 0.9.2: **A loaded confirmation at login** and **newer-version notices** learned from guildmates, groupmates and online friends (remembered across sessions).
-
-New in 0.9.1: **Welcome window**, **five-page first-use tutorial**, and **help icons** on the settings tabs.
-
-New in 0.9.0: **Aspect warning** (Aspect of the Cheetah / the Pack when a fight starts, including when a groupmate pulls) and the **after-combat group check** (who needs a Curse, Disease, Poison or Magic removed, and who needs a resurrection, posted once to the group by name). Both are on the new **Alerts** tab and on by default.
-
-New in 0.8.0: **Group Sync** (see groupmates' timers when they run Skwirlert too), **Track on each group member** (e.g. your Arcane Intellect on each party member), **custom timers that need no spell ID**, and **Refresh skips short buffs** such as shouts. See the changelog for the full list.
+**New:** configurable screen flashes for Shadow Trance, Aspect combat warnings, and custom player buffs or debuffs. Choose the color, trigger and enabled state in the Alerts tab. Existing reminder and group features remain available. See the [version-by-version changelog](CHANGELOG.md) for previous release changes.
 
 This is a beta. If something goes wrong, type `/skwirlert report` and include the text in your bug report.
 
@@ -267,6 +261,16 @@ A few seconds after combat ends (3 s by default, so healers can act first), Skwi
 * Solo, you only get a popup (for yourself).
 * **Check now** / **Check and announce** buttons, `/skwirlert check` and `/skwirlert check announce`. Choose **Off (popup only)** to keep it out of chat.
 
+### Screen flashes (0.9.6-beta)
+
+- **Shadow Trance (17941):** enabled by default, purple on application. Change its color and choose Applied, Falls off or Both.
+- **Aspect of the Cheetah/Pack:** optional orange flash when the existing combat warning triggers. One shared configurable color. Off by default.
+- **Custom rules:** open Alerts → Manage custom flashes. Enter the aura name or spell ID, choose Buff on me or Debuff on me, select Applied / Falls off / Both, choose a color, and save. Each rule has its own color and enable switch. Use Previous/Next to browse, Test to preview, and Delete to remove a rule. Up to 30 rules per profile.
+- For different colors when the same aura is applied and removed, create two rules for that aura, one per trigger.
+- Pulses are short, translucent, click-through, and respect Pause Monitoring. Only one pulse is shown at a time; fast overlapping alerts may be suppressed.
+- Restricted aura data cannot reliably announce applications or removals. An unknown aura state is not interpreted as loss.
+- Preview defaults/custom built-in colors with `/skwirlert flash purple` or `/skwirlert flash orange`. The Alerts tab also has preview buttons.
+
 ## Chat announcements
 
 The warning message goes out at the same moment as the popup, so it uses that reminder's warning time.
@@ -322,6 +326,10 @@ Hidden player names are never sent. `/skwirlert chatlog` shows sent, skipped and
 | `/skwirlert unlock` / `lock` / `resetpos` | Move the popup |
 | `/skwirlert reset confirm` | Empty the current profile |
 
+## Upgrading from 0.9.3 to 0.9.6
+
+Replace the addon folder with the current version. Keep your WTF folder and SavedVariables. Screen-flash settings are added to existing profiles; Shadow Trance is enabled by default and the optional Aspect flash is disabled by default. No reminder reset is intended.
+
 ## Upgrading from 0.9.2
 
 This release updates the settings window layout only: it is wider (740 px), the title, profile and tabs have more room, the form fields and hints are less crowded, and the yellow help icons are smaller and fade until hovered. Existing reminders, profiles, settings and timers are preserved. No alerting behavior changed.
@@ -368,9 +376,3 @@ Skwirlert's original code is released under the **MIT License** (`LICENSE.txt`).
 
 
 All code was written independently for this project. No third-party code or libraries are included. BuffReminder, AuraCue, Shalu Sound Alerts and Buffy were studied for behavior only, and AceDB-style addons for how a profiles page usually works.
-
-## Screen flashes (0.9.4-beta)
-Enable the purple Shadow Trance (17941) acquisition flash from the Alerts tab (on by default), and optionally enable an orange Cheetah/Pack combat-warning flash. Both are short translucent pulses, respect monitoring pause/disable, and do not block clicks. Preview: /skwirlert flash purple or /skwirlert flash orange. Live combat detection needs confirmation in Forever.
-
-## Custom screen flashes (0.9.6-beta)
-Open Alerts > Manage custom flashes. Create a rule by aura name or aura spell ID, choose Buff on me or Debuff on me, cycle Applied / Falls off / Both, choose an RGB color with the native picker, and save. Previous/Next browse saved rules; Test previews; Delete removes the selected rule. Up to 30 per profile. Shadow Trance and Aspect warning colors can also be changed or reset directly on Alerts. The Aspect warning still flashes at combat warning time, not on ordinary buff removal. Restricted aura data cannot reliably announce gains or losses; one short pulse at a time prevents rapid flashing.
