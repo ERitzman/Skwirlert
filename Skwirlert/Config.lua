@@ -851,12 +851,60 @@ local function showFlashRules(parent)
     flashEditor:Show()
 end
 
+local controllerPanel
+local function showController(parent)
+    if not controllerPanel then
+        local D = CreateFrame("Frame", nil, parent, BACKDROP)
+        D:SetSize(480, 320)
+        D:SetPoint("CENTER")
+        D:SetFrameLevel(parent:GetFrameLevel()+30)
+        D:EnableMouse(true)
+        if D.SetBackdrop then
+            D:SetBackdrop({bgFile="Interface\\Buttons\\WHITE8x8",edgeFile="Interface\\Tooltips\\UI-Tooltip-Border",edgeSize=14})
+            D:SetBackdropColor(0.06,0.06,0.08,1)
+            D:SetBackdropBorderColor(1,0.82,0,1)
+        end
+        controllerPanel = D
+        local function S() return ns.db.alerts end
+        label(D,"Controller feedback",16,-15,"GameFontNormalLarge")
+        local opts = {{"rumble","Enable vibration"},{"rumbleWarn","Advance warnings"},{"rumbleExpire","Expiration / ended alerts"},{"rumbleCombat","Combat and group alerts"},{"rumbleFlash","Screen flash alerts"}}
+        D.controls={}
+        for i, opt in ipairs(opts) do
+            local key=opt[1]
+            D.controls[key]=check(D,opt[2],16,-42-(i-1)*26,function(v) S()[key]=v end)
+        end
+        label(D,"Strength",16,-185)
+        D.strength=cycler(D,125,-180,160,function(dir)
+            S().rumbleStrength=math.max(10,math.min(100,S().rumbleStrength+dir*10))
+            D.strength.value:SetText(S().rumbleStrength.."%")
+        end)
+        local status=label(D,"",16,-245,"GameFontHighlightSmall")
+        status:SetWidth(448); status:SetJustifyH("LEFT")
+        local function preview(kind)
+            local ok, msg=ns.Haptics.Pulse(kind,true)
+            status:SetText(msg or (ok and "Pulse requested." or "No pulse."))
+        end
+        button(D,"Test warning",130,16,-214,function() preview("warn") end)
+        button(D,"Test urgent",130,154,-214,function() preview("expire") end)
+        button(D,"Close",100,360,-285,function() D:Hide() end)
+        D.refresh=function()
+            for key, control in pairs(D.controls) do control:SetChecked(S()[key]) end
+            D.strength.value:SetText(S().rumbleStrength.."%")
+            local ok, reason=ns.Haptics.Available()
+            status:SetText(ok and "Gamepad API available. Test your controller to confirm." or reason)
+        end
+        D:SetScript("OnShow",D.refresh)
+    end
+    controllerPanel:Show()
+    controllerPanel.refresh()
+end
 function Config.BuildAlerts(parent)
     local A = CreateFrame("Frame", nil, parent)
     A:SetAllPoints(); A:Hide()
     W.alertsPage = A
     local function S() return ns.CombatAlerts.Settings() end
     label(A, "Combat alerts", 14, -44, "GameFontNormalLarge")
+    button(A, "Controller feedback", 170, 550, -40, function() showController(A) end)
 
     label(A, "Aspect warning", 14, -76, "GameFontNormal")
     info(A, 120, -76, "Aspect warning", "Aspect of the Cheetah and Aspect of the Pack daze you when you're hit. Skwirlert warns when a fight starts with one on.\nPack dazes the whole party, so it also warns when a group member enters combat.\nAny class: warns you when a hunter's Pack is on YOU - the hunter doesn't need Skwirlert. One alert per fight.")
