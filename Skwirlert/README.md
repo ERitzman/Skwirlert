@@ -1,6 +1,6 @@
 # Skwirlert — Buff & Event Alerts
 
-**Version 0.9.3-beta (beta)** · WoW Forever 1.60.1 · Interface 16001 · Owner: ERitzFoto
+**Version 0.9.6-beta (beta)** · WoW Forever 1.60.1 · Interface 16001 · Owner: ERitzFoto
 
 Skwirlert warns you before buffs or custom timers run out. You choose what to watch, mostly by clicking buffs that are already on you. Each reminder has its own warning time (0–60 s), warning sound, expiration sound and optional chat announcement. Alerts appear in a movable yellow popup.
 
@@ -356,7 +356,7 @@ Six alert sounds supplied by ERitzFoto are included (`Sounds/`), plus two built-
 
 ## Release status and compatibility
 
-**v0.9.3-beta is a testing build**, not a stable 1.0 release. Earlier core reminder/sound features have been exercised in WoW Forever, but newer combat, group, welcome and version-messaging features still need full in-game validation. The supplied mock WoW client test report records **638 passing checks and 0 failures**; mock tests are not a substitute for live validation.
+**v0.9.6-beta is a testing build**, not a stable 1.0 release. Earlier core reminder/sound features have been exercised in WoW Forever, but newer combat, group, welcome and version-messaging features still need full in-game validation. The earlier v0.9.3-beta supplied mock WoW client report records **638 passing checks and 0 failures**. The new screen-flash implementation also passed targeted Lua syntax and mocked transition, picker and version-ordering tests; these do not replace live validation.
 
 This is an **alert addon**, not a buff-management or auto-rebuff addon. Shaman totem reminders are planned for a later release pending Forever API testing.
 
@@ -368,3 +368,9 @@ Skwirlert's original code is released under the **MIT License** (`LICENSE.txt`).
 
 
 All code was written independently for this project. No third-party code or libraries are included. BuffReminder, AuraCue, Shalu Sound Alerts and Buffy were studied for behavior only, and AceDB-style addons for how a profiles page usually works.
+
+## Screen flashes (0.9.4-beta)
+Enable the purple Shadow Trance (17941) acquisition flash from the Alerts tab (on by default), and optionally enable an orange Cheetah/Pack combat-warning flash. Both are short translucent pulses, respect monitoring pause/disable, and do not block clicks. Preview: /skwirlert flash purple or /skwirlert flash orange. Live combat detection needs confirmation in Forever.
+
+## Custom screen flashes (0.9.6-beta)
+Open Alerts > Manage custom flashes. Create a rule by aura name or aura spell ID, choose Buff on me or Debuff on me, cycle Applied / Falls off / Both, choose an RGB color with the native picker, and save. Previous/Next browse saved rules; Test previews; Delete removes the selected rule. Up to 30 per profile. Shadow Trance and Aspect warning colors can also be changed or reset directly on Alerts. The Aspect warning still flashes at combat warning time, not on ordinary buff removal. Restricted aura data cannot reliably announce gains or losses; one short pulse at a time prevents rapid flashing.
