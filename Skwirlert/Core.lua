@@ -56,7 +56,7 @@
 -- The two values WoW passes to every addon file (see header).
 local ADDON, ns = ...
 ns.name = ADDON or "Skwirlert"
-ns.version = "0.9.3-beta"
+ns.version = "0.9.6-beta"
 _G.Skwirlert = ns
 
 local DB_VERSION = 3
@@ -180,6 +180,9 @@ local function emptyProfile()
         alerts = {
             aspect = true, packGroup = true, packOnMe = true, aspectSound = "mechanical-alert",
             packAnnounce = "off",
+            shadowFlash = true, aspectFlash = false,
+            shadowFlashColor = {0.63, 0.19, 1}, aspectFlashColor = {1, 0.43, 0.06},
+            shadowFlashTrigger = "gain", flashRules = {},
             care = true, curse = true, disease = true, poison = false, magic = false, dead = true,
             careChannel = "group", careSound = "sci-fi-error-alert", careDelay = 3,
         },
@@ -212,6 +215,34 @@ local function normalizeProfile(p)
     for k, v in pairs(d.alerts) do
         if type(p.alerts[k]) ~= type(v) then p.alerts[k] = v end
     end
+    -- Repair malformed RGB triples without resetting existing valid colors.
+    for _, key in ipairs({"shadowFlashColor", "aspectFlashColor"}) do
+        for i = 1, 3 do
+            local n = p.alerts[key][i]
+            if type(n) ~= "number" or n ~= n then n = d.alerts[key][i] end
+            p.alerts[key][i] = math.max(0, math.min(1, n))
+        end
+    end
+    local trigger = {gain=true, loss=true, both=true}
+    if not trigger[p.alerts.shadowFlashTrigger] then p.alerts.shadowFlashTrigger = "gain" end
+    local rules = {}
+    for _, rule in ipairs(p.alerts.flashRules) do
+        if #rules >= 30 then break end
+        if type(rule) == "table" and type(rule.aura) == "string" and rule.aura:match("%S") then
+            rule.aura = rule.aura:sub(1, 100)
+            rule.kind = rule.kind == "debuff" and "debuff" or "buff"
+            rule.trigger = trigger[rule.trigger] and rule.trigger or "gain"
+            rule.enabled = rule.enabled ~= false
+            if type(rule.color) ~= "table" then rule.color = {0.63, 0.19, 1} end
+            for i = 1, 3 do
+                local v = rule.color[i]
+                if type(v) ~= "number" or v ~= v then v = d.alerts.shadowFlashColor[i] end
+                rule.color[i] = math.max(0, math.min(1, v))
+            end
+            rules[#rules+1] = rule
+        end
+    end
+    p.alerts.flashRules = rules
     local validCh = { off = true, say = true, party = true, raid = true, group = true }
     if not validCh[p.alerts.careChannel] or p.alerts.careChannel == "say" then p.alerts.careChannel = "group" end
     if not validCh[p.alerts.packAnnounce] or p.alerts.packAnnounce == "say" then p.alerts.packAnnounce = "off" end
