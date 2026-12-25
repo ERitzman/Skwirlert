@@ -181,3 +181,8 @@ The mock proves the logic, not the real client. Anything visual, audible or timi
 
 ## 0.9.6-beta: Screen flash module
 ScreenFlash.lua reuses the Engine.lua player aura snapshot, adds a harmful-aura snapshot only when a custom debuff rule is enabled, and tracks known state transitions per rule. Config.lua exposes built-in color/trigger settings and a paged editor for up to 30 custom self-aura rules. RGB values and rules are stored in the current profile's alerts table. Unknown aura state does not rearm loss/gain detection. Flash previews are manual; automatic pulses respect monitoring enable/pause. Core.lua and the TOC version must agree; Version.lua and Sync.lua already use ns.version for peer notification.
+
+
+## Optional controller feedback (0.9.6-beta)
+
+Haptics.lua centralizes event-driven native vibration requests. Engine (individual/merged reminders), CombatAlerts (Aspect and automatic group checks) and ScreenFlash (automatic visual pulses) call Haptics.Pulse by category. Automatic requests respect profile enabled, opt-in, category switches, pause, API availability and a shared 1.1-second rate limit. Explicit preview tests bypass opt-in/pause but retain API and rate guards. The client controls duration. No polling or binding changes.
