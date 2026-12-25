@@ -139,6 +139,7 @@ local function flushBatch(bkey)
     if b.est then msg = msg .. " (est.)" end
     ns.Popup.Show(msg)
     ns.Sounds.Play(b.type == "warn" and r.warnSound or r.expireSound)
+    if ns.Haptics then ns.Haptics.Pulse(b.type == "warn" and "warn" or "expire") end
 end
 local function queueAlert(r, kind, who, est, remain)
     local bkey = r.id .. ":" .. kind
@@ -179,6 +180,7 @@ function Engine:FireWarn(id, cycle)
     if est then msg = msg .. " (est.)" end
     ns.Popup.Show(msg)
     ns.Sounds.Play(r.warnSound)
+    if ns.Haptics then ns.Haptics.Pulse("warn") end
     if ns.Announce then ns.Announce.Warn(r, st, remain) end
     ns.Debug("warn", r.name, "cycle", cycle, st.source)
 end
@@ -249,6 +251,7 @@ function Engine:FireExpire(id, cycle, verifiedGone, why)
     end
     ns.Popup.Show(msg)
     ns.Sounds.Play(r.expireSound)
+    if ns.Haptics then ns.Haptics.Pulse("expire") end
     ns.Debug("expire", r.name, "cycle", cycle, st.source, verifiedGone and "verified-gone" or "")
 end
 
