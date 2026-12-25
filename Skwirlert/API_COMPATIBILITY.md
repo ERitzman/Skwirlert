@@ -100,3 +100,13 @@ Nothing is hardcoded since 0.5.0. Spell IDs and durations come from the buffs th
 | CreateFrame, SetColorTexture, SetAlpha | Single click-through, fading screen pulse | No protected game actions; no idle polling |
 
 Live UI and combat behavior remain unverified for this beta.
+
+
+## 0.9.6-beta: Optional controller feedback
+
+| API | Use | Guard / fallback |
+|---|---|---|
+| C_GamePad.SetVibration("Low" or "High", intensity) | Native motor pulse, strength 0.1-1.0 | Optional function and protected call; no-op if unavailable or rejected |
+| C_GamePad.IsEnabled() | Check native gamepad support if available | Protected call; unknown or disabled state suppresses feedback |
+
+Reference: https://warcraft.wiki.gg/wiki/API_C_GamePad.SetVibration . No bindings, CVars, device selection or continuous motor control. Actual Forever API availability and DualShock hardware feedback require live verification.

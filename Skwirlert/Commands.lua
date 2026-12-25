@@ -34,6 +34,7 @@ local HELP = {
     "/skwirlert check [announce] - run the after-combat group check now (cures / resurrections)",
     "/skwirlert aspect - Aspect warning status (Cheetah / Pack)",
     "/skwirlert flash [purple|orange] - test a screen flash",
+    "/skwirlert rumble [on|off|test|warning] - configure or test gamepad vibration",
     "/skwirlert welcome - open the welcome window",
     "/skwirlert tutorial - the short how-it-works tutorial",
     "/skwirlert version - your version and the newest one seen in your guild/group",
@@ -212,6 +213,18 @@ local function handleSlash(msg)
             ns.Version.Enabled() and "on" or "off"))
     elseif cmd == "tutorial" then
         ns.Welcome.ShowTutorial()
+    elseif cmd == "rumble" then
+        local arg = rest:lower()
+        if arg == "on" or arg == "off" then
+            ns.db.alerts.rumble = arg == "on"
+            ns.Print("Controller vibration: " .. arg)
+        elseif arg == "test" or arg == "warning" then
+            local ok, reason = ns.Haptics.Pulse(arg == "warning" and "warn" or "expire", true)
+            ns.Print(reason or (ok and "Pulse requested." or "No pulse."))
+        else
+            ns.Print("Controller vibration: " .. (ns.db.alerts.rumble and "on" or "off"))
+            ns.Print("/skwirlert rumble on | off | test | warning")
+        end
     elseif cmd == "flash" then
         local arg = rest:lower()
         if arg == "" or arg == "purple" then ns.ScreenFlash.Show("shadow", true)

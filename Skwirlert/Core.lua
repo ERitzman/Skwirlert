@@ -183,6 +183,8 @@ local function emptyProfile()
             shadowFlash = true, aspectFlash = false,
             shadowFlashColor = {0.63, 0.19, 1}, aspectFlashColor = {1, 0.43, 0.06},
             shadowFlashTrigger = "gain", flashRules = {},
+            rumble = false, rumbleStrength = 50, rumbleWarn = true, rumbleExpire = true,
+            rumbleCombat = true, rumbleFlash = true,
             care = true, curse = true, disease = true, poison = false, magic = false, dead = true,
             careChannel = "group", careSound = "sci-fi-error-alert", careDelay = 3,
         },
@@ -215,6 +217,9 @@ local function normalizeProfile(p)
     for k, v in pairs(d.alerts) do
         if type(p.alerts[k]) ~= type(v) then p.alerts[k] = v end
     end
+    local strength = p.alerts.rumbleStrength
+    if strength ~= strength then strength = 50 end
+    p.alerts.rumbleStrength = math.max(10, math.min(100, math.floor(strength)))
     -- Repair malformed RGB triples without resetting existing valid colors.
     for _, key in ipairs({"shadowFlashColor", "aspectFlashColor"}) do
         for i = 1, 3 do

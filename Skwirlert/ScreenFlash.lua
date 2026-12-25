@@ -127,6 +127,7 @@ function Flash.Show(kind, preview, override)
         if kind == "shadow" and active == "aspect" and frame:IsShown() then
             tint:SetColorTexture(c[1], c[2], c[3], 1)
             active = kind
+            if not preview and ns.Haptics then ns.Haptics.Pulse("flash") end
             return true
         end
         return false
@@ -135,6 +136,7 @@ function Flash.Show(kind, preview, override)
     tint:SetColorTexture(c[1], c[2], c[3], 1)
     frame:SetAlpha(0)
     frame:Show()
+    if not preview and ns.Haptics then ns.Haptics.Pulse("flash") end
     return true
 end
 

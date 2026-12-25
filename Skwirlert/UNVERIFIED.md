@@ -97,3 +97,8 @@ Documentation only: file headers, function comments, TOC comments and DEVELOPER_
 
 ## 0.9.6-beta screen flash validation
 Offline Lua syntax and simulated behavior tests passed for buff/debuff applied, removed and both triggers, partial/hidden aura handling, color storage, native and legacy picker cancellation, preview, pause, and version ordering. Still to verify in the live Forever client: Shadow Trance detection during combat, removal events for restricted auras, Aspect combat alerts, and the picker/editor layout. An unreadable aura is not treated as a removal. No settings reset is intended.
+
+
+## 0.9.6-beta controller test checklist
+
+Connect DualShock, enable native gamepad support, open Alerts > Controller feedback via the virtual cursor. Test warning and urgent at different strengths. Enable automatic rumble; exercise warning, expiration, Aspect/group and screen flash. Confirm pause, master-off and category-off suppress automatic pulses; combined combat+flash does not double-pulse. Reload to verify settings persistence. Check controller navigation in older screens, color picker and text entry. Full D-pad focus traversal has not been implemented. If tests fail, report client build, wired/Bluetooth connection and whether native game vibration works.

@@ -160,6 +160,7 @@ local function fireAspect(reason)
     fightAlerted = true
     lastAspectAlert = now()
     if quiet() then ns.Debug("aspect alert suppressed (paused/disabled)"); return end
+    if ns.Haptics then ns.Haptics.Pulse("combat") end
     if ns.ScreenFlash then ns.ScreenFlash.Show("aspect") end
     ns.Popup.Show(msg)
     ns.Sounds.Play(CA.Settings().aspectSound)
@@ -350,6 +351,7 @@ function CA.Check(manual, postToChat)
     local parts, popupText, keys = CA.Compose(found)
     ns.Popup.Show(popupText)
     ns.Sounds.Play(s.careSound)
+    if ns.Haptics and not manual then ns.Haptics.Pulse("combat") end
     if not manual then for _, k in ipairs(keys) do announced[k:lower()] = t end end
     local grouped = _G.IsInGroup and C.Bool(IsInGroup())
     if grouped and (postToChat or not manual) and s.careChannel ~= "off" then
