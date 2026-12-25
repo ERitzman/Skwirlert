@@ -1,4 +1,4 @@
--- Skwirlert 0.9.6: configurable screen pulses for readable self aura transitions.
+-- Skwirlert 0.9.6: configurable perimeter pulses for readable self aura transitions.
 -- Reuses the engine's safe player aura snapshot; no idle polling or combat actions.
 local _, ns = ...
 local C = ns.Compat
@@ -79,9 +79,26 @@ function Flash.PickColor(kind, changed)
     return Flash.PickValue(original, function(r,g,b) Flash.SetColor(kind,r,g,b,profile) end, changed)
 end
 
-local frame, tint, elapsed, last, active
+local frame, elapsed, last, active
 local present
-local DURATION, PEAK, MIN_GAP = 0.8, 0.32, 1.1
+local DURATION, PEAK, MIN_GAP = 0.8, 0.75, 1.1
+-- Non-overlapping perimeter strips fade inward. The central viewport has no tint.
+local BAND_WIDTH = 6
+local BAND_ALPHA = {1, 0.79, 0.57, 0.36, 0.18, 0.06}
+local edges = {}
+
+local function tintEdges(c)
+    for _, edge in ipairs(edges) do
+        edge.texture:SetColorTexture(c[1], c[2], c[3], edge.alpha)
+    end
+end
+
+local function addEdge(alpha, point1, x1, y1, point2, x2, y2)
+    local t = frame:CreateTexture(nil, "BACKGROUND")
+    t:SetPoint("TOPLEFT", frame, point1, x1, y1)
+    t:SetPoint("BOTTOMRIGHT", frame, point2, x2, y2)
+    edges[#edges+1] = {texture=t, alpha=alpha}
+end
 
 local function allowed()
     return ns.db and ns.db.enabled and not (ns.Pause and ns.Pause.IsPaused())
@@ -94,8 +111,15 @@ local function create()
     frame:SetAllPoints(UIParent)
     frame:SetFrameStrata("HIGH")
     frame:EnableMouse(false)
-    tint = frame:CreateTexture(nil, "BACKGROUND")
-    tint:SetAllPoints(frame)
+    for i, alpha in ipairs(BAND_ALPHA) do
+        local outer, inner = (i-1)*BAND_WIDTH, i*BAND_WIDTH
+        -- Full top and bottom strips; sides stop at their corners.
+        addEdge(alpha, "TOPLEFT", outer, -outer, "TOPRIGHT", -outer, -inner)
+        addEdge(alpha, "BOTTOMLEFT", outer, inner, "BOTTOMRIGHT", -outer, outer)
+        addEdge(alpha, "TOPLEFT", outer, -inner, "BOTTOMLEFT", inner, inner)
+        addEdge(alpha, "TOPRIGHT", -inner, -inner, "BOTTOMRIGHT", -outer, inner)
+    end
+
     frame:SetAlpha(0)
     frame:Hide()
     frame:SetScript("OnUpdate", function(self, dt)
@@ -125,7 +149,7 @@ function Flash.Show(kind, preview, override)
     if last and t - last < MIN_GAP then
         -- Shadow Trance has priority over an orange pulse already in progress.
         if kind == "shadow" and active == "aspect" and frame:IsShown() then
-            tint:SetColorTexture(c[1], c[2], c[3], 1)
+            tintEdges(c)
             active = kind
             if not preview and ns.Haptics then ns.Haptics.Pulse("flash") end
             return true
@@ -133,7 +157,7 @@ function Flash.Show(kind, preview, override)
         return false
     end
     last, elapsed, active = t, 0, kind
-    tint:SetColorTexture(c[1], c[2], c[3], 1)
+    tintEdges(c)
     frame:SetAlpha(0)
     frame:Show()
     if not preview and ns.Haptics then ns.Haptics.Pulse("flash") end
